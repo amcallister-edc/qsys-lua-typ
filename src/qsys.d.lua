@@ -10,7 +10,6 @@
 -- The Lua language server will automatically include these type definitions.
 
 -- todo:
--- Timer (https://help.qsys.com/q-sys_7.0/content/Control_Scripting/Using_Lua_in_Q-Sys/Timer.htm)
 -- UdpSocket (https://help.qsys.com/q-sys_7.0/content/Control_Scripting/Using_Lua_in_Q-Sys/05_UDP_Socket.htm)
 
 --------------------------------------------------
@@ -58,6 +57,7 @@
 ---@field private __p_2dRangeControlBrand true
 ---@field Positions number[]
 
+-- Control Archetypes
 ---@class Control_Textbox: _p_Control
 ---@field private __Control_TextboxBrand true
 ---@class Control_Text_Combobox: _p_Control, _p_ListControl
@@ -73,7 +73,6 @@
 ---@field private __Control_ButtonTriggerBrand true
 ---@field Trigger fun(self: Control_ButtonTrigger)
 
-
 ---@generic T: _p_Control
 ---@class Control_Array<T>: { [integer]: T } An array of controls. Use whenever the "Count" property > 1
 ---@field private __Control_ArrayBrand true
@@ -81,6 +80,13 @@
 --------------------------------------------------
 --- Timer
 
+---@class Timer
+---@field New fun(): Timer
+---@field EventHandler fun()
+---@field Start fun(self: Timer, duration: number) Duration in seconds
+---@field Stop fun(self: Timer)
+---@field CallAfter fun(callback: function, delay: number)
+Timer = {}
 
 --------------------------------------------------
 -- HttpClient
