@@ -92,15 +92,60 @@ Timer = {}
 -- HttpClient
 
 ---@class HttpClient
----@field Download HttpDownload
+---@field Download fun(opts: HttpQueryOpts) Identical to `HttpClient.Get`
+---@field Upload fun(opts: HttpUploadOpts)
+---@field CreateUrl fun(opts: HttpCreateUrlOpts): string
+---@field EncodeParams fun(params: table<string, string>): string
+---@field EncodeString fun(s: string): string
+---@field DecodeString fun(s: string): string
+---@field Get fun(opts: HttpQueryOpts) Identical to `HttpClient.Download`
+---@field Put fun(opts: HttpMutationOpts)
+---@field Post fun(opts: HttpMutationOpts)
+---@field Patch fun(opts: HttpMutationOpts)
+---@field Delete fun(opts: HttpQueryOpts)
 HttpClient = {}
 
----@class HttpDownload
+---@class HttpQueryOpts Options for get and delete methods (no data/request body)
 ---@field Url string
----@field User string?
----@field Password string?
----@field EventHandler fun()
-local HttpDownload = {}
+---@field Headers table<string, string>? 
+---@field User string? 
+---@field Password string? 
+---@field Auth HttpAuthOpts? default 'any'
+---@field Timeout number?
+---@field EventHandler HttpEventHandler<HttpQueryOpts>
+
+---@class HttpMutationOpts: HttpQueryOpts Options for post, patch, and put methods (includes request body)
+---@field Data string
+---@field EventHandler HttpEventHandler<HttpMutationOpts>
+
+---@class HttpUploadOpts: HttpMutationOpts Options for upload method (allows specifying HTTP method)
+---@field Method HttpUploadMethod
+
+---@alias HttpCreateUrlOpts {
+--- Host: string,
+--- Path: string?,
+--- Port: integer?,
+--- Query: table<string, string>?,
+---}
+
+---@alias HttpEventHandler<T> fun(table: T, code: integer, data: string?, error: string?, headers: table<string, string>)
+---@alias HttpAuthOpts 'any' | 'basic' | 'digest'
+---@alias HttpUploadMethod 'POST' | 'PUT' | 'PATCH'
+
+--------------------------------------------------
+--- UdpSocket
+
+---@class UdpSocket
+---@field New fun(): UdpSocket
+---@field Open fun(self: UdpSocket, ip: string?, port: integer?)
+---@field Close fun(self: UdpSocket)
+---@field Send fun(self: UdpSocket, ip: string, port: integer, data: string)
+---@field JoinMulticast fun(self: UdpSocket, address: string, local_ip: string?)
+---@field EventHandler fun(socket: UdpSocket, data: UdpDataPacket)
+---@field Data fun(socket: UdpSocket, packet: UdpDataPacket)
+UdpSocket = {}
+
+---@alias UdpDataPacket { Address: string, Port: integer, Data: any }
 
 --------------------------------------------------
 -- TcpSocket
@@ -125,12 +170,12 @@ local HttpDownload = {}
 TcpSocket = {}
 
 ---@alias TcpSocketEvent
----| "Connected" 
----| "Reconnect" 
----| "Data" 
----| "Closed" 
----| "Error" 
----| "Timeout" 
+---| "Connected"
+---| "Reconnect"
+---| "Data"
+---| "Closed"
+---| "Error"
+---| "Timeout"
 
 ---@class TcpSocketEvents
 ---@field Connected boolean
